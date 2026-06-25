@@ -1,0 +1,946 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Royal Sovereign: Happiest Birthday Niki 🪐✨</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght=700&family=Outfit:wght@300;400;600;800&family=Cinzel:wght@700&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body{
+    font-family: 'Outfit', sans-serif;
+    background: linear-gradient(135deg, #fff0f5 0%, #f3e8ff 40%, #e6f7ff 80%, #fff0f5 100%);
+    background-size: 400% 400%;
+    animation: luxuryGradient 20s ease infinite;
+    overflow-y: auto;
+    min-height: 100vh;
+    color: #3d1c33;
+    overflow-x: hidden;
+}
+
+@keyframes luxuryGradient {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.ambient-glow {
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(100px);
+    opacity: 0.7;
+    z-index: -1;
+    pointer-events: none;
+}
+.glow1 { width: 500px; height: 500px; background: #ffcfe6; top: -10%; left: -10%; animation: floatGlow 15s infinite alternate; }
+.glow2 { width: 550px; height: 550px; background: #dad0ff; bottom: -10%; right: -10%; animation: floatGlow 20s infinite alternate-reverse; }
+
+@keyframes floatGlow {
+    0% { transform: translate(0, 0) scale(1); }
+    100% { transform: translate(80px, 50px) scale(1.15); }
+}
+
+/* Hyper-Smooth Hardware-Accelerated Transitions */
+.smooth-transition {
+    transition: all 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+    will-change: transform, opacity;
+}
+
+/* 1. CINEMATIC OVER-THE-TOP INTRO LAUNCHER */
+#intro {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 30px;
+    z-index: 100;
+    background: radial-gradient(circle at center, #fffbfc 0%, #f6e6ff 100%);
+}
+
+.sparkle-badge {
+    background: linear-gradient(90deg, rgba(255,111,161,0.15), rgba(161,36,151,0.15));
+    padding: 8px 24px;
+    border-radius: 30px;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #a12497;
+    margin-bottom: 20px;
+    border: 1px solid rgba(161,36,151,0.2);
+    animation: pulseBorder 2s infinite alternate;
+}
+@keyframes pulseBorder {
+    0% { transform: scale(1); }
+    100% { transform: scale(1.04); }
+}
+
+h1.main-title {
+    font-family: 'Dancing Script', cursive;
+    font-size: 85px;
+    background: linear-gradient(45deg, #ff2e93, #8a2be2, #00b4d8, #ff2e93);
+    background-size: 300% 300%;
+    animation: textFlow 6s linear infinite;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 25px;
+    filter: drop-shadow(0 6px 15px rgba(255,46,147,0.2));
+}
+@keyframes textFlow {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+#story {
+    font-size: 24px;
+    font-weight: 400;
+    min-height: 90px;
+    margin-bottom: 40px;
+    color: #4a2843;
+    max-width: 700px;
+    line-height: 1.7;
+}
+
+.premium-btn {
+    padding: 18px 50px;
+    font-size: 15px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: white;
+    background: linear-gradient(90deg, #ff6fa1, #be29b1, #7209b7);
+    background-size: 200% auto;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 0 12px 30px rgba(255, 111, 161, 0.45);
+    transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+}
+.premium-btn:hover {
+    background-position: right center;
+    transform: translateY(-5px) scale(1.03);
+    box-shadow: 0 18px 35px rgba(255, 111, 161, 0.6);
+}
+
+/* 2. PORTAL TRANSITION */
+#doorScene {
+    display: none;
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    z-index: 90;
+    background: #fffcfd;
+    opacity: 0;
+}
+#door {
+    font-size: 160px;
+    cursor: pointer;
+    filter: drop-shadow(0 20px 40px rgba(161,36,151,0.2));
+    transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.3);
+}
+#door:hover { transform: scale(1.25) rotate(8deg); }
+
+/* MAIN DASHBOARD */
+#gameScene {
+    padding: 70px 20px;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    z-index: 10;
+}
+
+.box {
+    width: 100%;
+    max-width: 650px;
+    margin: 35px auto;
+    padding: 45px 35px;
+    border-radius: 32px;
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(30px);
+    -webkit-backdrop-filter: blur(30px);
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    box-shadow: 0 25px 55px rgba(160, 120, 150, 0.08);
+    text-align: center;
+    position: relative;
+    opacity: 0;
+    transform: translateY(50px);
+    transition: transform 0.8s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.8s ease;
+}
+.box.reveal { opacity: 1; transform: translateY(0); }
+
+.box h2 {
+    font-family: 'Cinzel', serif;
+    font-size: 24px;
+    color: #3b0d31;
+    margin-bottom: 18px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+/* --- NEW 100% ROBUST MECHANICAL DOM BASKET GAME --- */
+.game-zone-dom {
+    position: relative;
+    width: 100%;
+    height: 280px;
+    background: radial-gradient(circle at center, #ffffff, #fff7fa);
+    border: 2px dashed #ffb6c1;
+    border-radius: 24px;
+    overflow: hidden;
+    margin: 20px 0;
+}
+.falling-gem-dom {
+    position: absolute;
+    font-size: 28px;
+    top: -40px;
+    will-change: transform;
+    pointer-events: none;
+    z-index: 5;
+}
+.basket-dom {
+    position: absolute;
+    bottom: 15px;
+    width: 90px;
+    height: 35px;
+    background: linear-gradient(90deg, #ff6fa1, #a12497);
+    border-radius: 0 0 16px 16px;
+    left: calc(50% - 45px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    font-weight: 800;
+    font-size: 11px;
+    box-shadow: 0 8px 20px rgba(161, 36, 151, 0.3);
+    z-index: 10;
+    touch-action: none;
+}
+.basket-dom::before {
+    content: '';
+    position: absolute;
+    top: -8px;
+    width: 100%;
+    height: 8px;
+    background: #ffb6c1;
+    border-radius: 4px 4px 0 0;
+}
+
+/* --- NEW INTERACTIVE MEMORY MATCH MODULE --- */
+.memory-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin-top: 20px;
+}
+.memory-card {
+    height: 70px;
+    background: #fff0f5;
+    border: 2px solid #ffd3e8;
+    border-radius: 14px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 24px;
+    cursor: pointer;
+    transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1), background 0.3s;
+}
+.memory-card.flipped {
+    background: #ffffff;
+    border-color: #be29b1;
+    transform: scale(1.05);
+}
+
+/* --- VIRTUAL CAKE SECTION --- */
+.cake-wrapper {
+    position: relative;
+    width: 200px;
+    height: 180px;
+    margin: 20px auto;
+}
+.cake-base {
+    position: absolute;
+    bottom: 10px;
+    width: 180px;
+    height: 90px;
+    background: linear-gradient(to bottom, #ffb3d1, #ff80b3);
+    border-radius: 20px 20px 10px 10px;
+    left: 10px;
+    box-shadow: 0 8px 0 #e65c99;
+}
+.cake-cream {
+    position: absolute;
+    bottom: 85px;
+    width: 190px;
+    height: 30px;
+    background: #ffffff;
+    border-radius: 15px;
+    left: 5px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+}
+.candle-container {
+    position: absolute;
+    bottom: 110px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 15px;
+}
+.candle {
+    width: 10px;
+    height: 45px;
+    background: linear-gradient(to top, #bd93f9, #8be9fd);
+    border-radius: 4px;
+    position: relative;
+}
+.flame {
+    width: 12px;
+    height: 22px;
+    background: radial-gradient(circle at bottom, #ffb86c, #ff5555);
+    border-radius: 50% 50% 20% 20%;
+    position: absolute;
+    top: -24px;
+    left: -1px;
+    animation: flicker 0.15s ease infinite alternate;
+}
+@keyframes flicker {
+    0% { transform: scale(1) rotate(-2deg); }
+    100% { transform: scale(1.1) rotate(2deg); filter: drop-shadow(0 0 6px #ffb86c); }
+}
+
+/* --- COMPLIMENT SPINNING WHEEL --- */
+.wheel-frame {
+    position: relative;
+    width: 280px;
+    height: 280px;
+    margin: 25px auto;
+}
+#rouletteCanvas {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    box-shadow: 0 15px 35px rgba(138,43,226,0.15);
+    border: 6px solid #ffffff;
+    transition: transform 5s cubic-bezier(0.1, 0.8, 0.1, 1);
+}
+.wheel-pointer {
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 32px;
+    z-index: 10;
+}
+
+/* --- ROYAL WAX SEAL LETTER --- */
+.envelope-wrapper {
+    width: 100%;
+    max-width: 400px;
+    height: 160px;
+    margin: 25px auto;
+    background: #fff5f7;
+    border: 2px dashed #f0cfe3;
+    border-radius: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    position: relative;
+}
+.wax-seal { font-size: 65px; transition: all 0.3s; }
+.wax-seal:hover { transform: scale(1.15) rotate(-5deg); }
+.letter-content-modal {
+    display: none;
+    text-align: left;
+    background: #fffcf8;
+    border-left: 5px solid #a12497;
+    padding: 25px;
+    border-radius: 16px;
+    font-size: 16px;
+    line-height: 1.8;
+    color: #4f2f47;
+    margin-top: 20px;
+    font-style: italic;
+}
+
+/* --- MULTI-OPTION ELITE TRIVIA --- */
+.quiz-wrapper { display: flex; flex-direction: column; gap: 14px; margin-top: 20px; }
+.quiz-card-btn {
+    padding: 16px 22px;
+    background: #ffffff;
+    border: 2px solid #f2e6f7;
+    border-radius: 18px;
+    color: #4b2a44;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    text-align: left;
+    transition: all 0.25s ease;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+.quiz-card-btn:hover {
+    background: #fff2f7;
+    border-color: #ff6fa1;
+    transform: translateX(6px);
+}
+
+/* --- DYNAMIC JOURNAL SLIDER --- */
+.diary-viewport { perspective: 1200px; margin: 25px auto; width: 100%; max-width: 460px; height: 260px; }
+.diary-container { width: 100%; height: 100%; position: relative; transform-style: preserve-3d; }
+.diary-sheet {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #ffffff 0%, #fffdfa 100%);
+    border: 1px solid #ffe3ee;
+    border-radius: 24px;
+    padding: 35px 30px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    backface-visibility: hidden;
+    box-shadow: 0 15px 35px rgba(255, 180, 205, 0.15);
+    opacity: 0;
+    transform: rotateX(80deg);
+    transition: all 0.6s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+.diary-sheet.active { opacity: 1; transform: rotateX(0deg); }
+.diary-quote { font-size: 18px; line-height: 1.8; color: #522947; font-style: italic; font-weight: 400; text-align: center; }
+
+/* HIDDEN CODES */
+.hidden-heart {
+    position: absolute;
+    font-size: 24px;
+    cursor: pointer;
+    opacity: 0.05;
+    transition: all 0.2s ease;
+    z-index: 15;
+}
+.hidden-heart:hover { opacity: 0.9; transform: scale(1.4); }
+#h1 { top: 15px; right: 20px; }
+#h2 { bottom: 15px; left: 20px; }
+#h3 { top: 45%; left: 12px; }
+#h4 { bottom: 10px; right: 25px; }
+#h5 { top: 20px; left: 25px; }
+
+#music-control {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    z-index: 1000;
+    background: rgba(255, 255, 255, 0.92);
+    border-radius: 50%;
+    width: 55px;
+    height: 55px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    backdrop-filter: blur(10px);
+    border: 1px solid #ffb6c1;
+    font-size: 22px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+}
+
+.premium-confetti {
+    position: fixed;
+    width: 12px;
+    height: 12px;
+    z-index: 2000;
+    pointer-events: none;
+    top: -20px;
+    animation: fallGravity linear infinite;
+}
+@keyframes fallGravity {
+    0% { transform: translateY(0) rotate(0deg); }
+    100% { transform: translateY(105vh) rotate(360deg); }
+}
+
+.floating-blossom {
+    position: fixed;
+    color: rgba(255,182,193,0.45);
+    animation: blossomDrift linear infinite;
+    z-index: -1;
+    pointer-events: none;
+}
+@keyframes blossomDrift {
+    0% { transform: translateY(-20px) rotate(0deg); }
+    100% { transform: translateY(105vh) rotate(360deg); }
+}
+</style>
+</head>
+
+<body>
+
+<div class="ambient-glow glow1"></div>
+<div class="ambient-glow glow2"></div>
+
+<!-- AUDIOS -->
+<div id="music-control" onclick="toggleAudioStream()">🎵</div>
+<audio id="calmAudio" loop>
+    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-8.mp3" type="audio/mpeg">
+</audio>
+
+<!-- 1. DYNAMIC STARTING ENGINE -->
+<div id="intro" class="smooth-transition">
+    <div class="sparkle-badge">🪐 System Loading Premium Manifest 🪐</div>
+    <h1 class="main-title">Happiest Birthday Niki 💜</h1>
+    <div id="story"></div>
+    <button class="premium-btn" onclick="triggerOpenProcess()">Unpack Universe 🪐✨</button>
+</div>
+
+<!-- 2. TRANSITION AREA -->
+<div id="doorScene" class="smooth-transition">
+    <div id="door" onclick="launchDynamicWorkspace()">🎁</div>
+    <div id="msg" style="font-size: 22px; margin-top: 25px; color: #8a2be2; font-weight: 600; font-family:'Cinzel', serif;">Unwrapping Magic Sphere...</div>
+</div>
+
+<!-- 3. MAIN INTERACTIVE DESKTOP FRAMEWORK -->
+<div id="gameScene" class="smooth-transition">
+
+    <!-- UPGRADED DOM MECHANICAL CATCH BASKET GAME -->
+    <div class="box">
+        <span class="hidden-heart" id="h1" onclick="claimSecretHeart(this)">❤️</span>
+        <h2>🧺 Perfect Balance Basket</h2>
+        <p style="font-size: 14px; opacity: 0.8; margin-bottom: 5px;">Slide/Drag anywhere inside or click buttons! Catch 10 Falling Crowns.</p>
+        <div id="domScoreTrack" style="font-size: 24px; font-weight: 800; color: #be29b1; margin-bottom: 10px;">Score: 0 / 10</div>
+        
+        <div class="game-zone-dom" id="domGameField">
+            <div class="basket-dom" id="domBasket">NIKI 🧺</div>
+        </div>
+        
+        <div class="game-controls-row" style="display:flex; justify-content:center; gap:15px;">
+            <button class="premium-btn" style="padding: 10px 25px; font-size: 14px;" onclick="moveDomBasketManual(-40)">◀ Left</button>
+            <button class="premium-btn" style="padding: 10px 25px; font-size: 14px;" onclick="moveDomBasketManual(40)">Right ▶</button>
+        </div>
+    </div>
+
+    <!-- NEW INTERACTIVE MEMORY SHUFFLER -->
+    <div class="box">
+        <span class="hidden-heart" id="h2" onclick="claimSecretHeart(this)">❤️</span>
+        <h2>🧩 Niki's Memory Matrix</h2>
+        <p style="font-size: 15px; color:#6b4661;">Match the matching sets of royal items to unlock a secret text log!</p>
+        <div class="memory-grid" id="memoryBlockGrid"></div>
+    </div>
+
+    <!-- INTERACTIVE BLOW CANDLE CAKE -->
+    <div class="box">
+        <span class="hidden-heart" id="h3" onclick="claimSecretHeart(this)">❤️</span>
+        <h2>🕯️ Blow The Magic Candles</h2>
+        <p style="font-size: 15px; color:#6b4661; margin-bottom: 15px;">Tap on the candles or blow near mic to clear the field!</p>
+        <div class="cake-wrapper" onclick="extinguishCandlesReal()">
+            <div class="cake-base"></div>
+            <div class="cake-cream"></div>
+            <div class="candle-container">
+                <div class="candle"><div class="flame"></div></div>
+                <div class="candle"><div class="flame"></div></div>
+                <div class="candle"><div class="flame"></div></div>
+            </div>
+        </div>
+        <p id="candleFeedback" style="font-weight: 600; color: #ff369b; min-height: 20px;"></p>
+    </div>
+
+    <!-- COMPLIMENT ROULETTE WHEEL -->
+    <div class="box">
+        <span class="hidden-heart" id="h4" onclick="claimSecretHeart(this)">❤️</span>
+        <h2>🎰 Niki's Aura Booster Wheel</h2>
+        <div class="wheel-frame">
+            <div class="wheel-pointer">▼</div>
+            <canvas id="rouletteCanvas" width="280" height="280"></canvas>
+        </div>
+        <button class="premium-btn" style="padding: 12px 35px; font-size: 13px;" onclick="spinRouletteWheelNow()">Spin Roulette 🚀</button>
+        <p id="rouletteFeedback" style="margin-top:15px; font-weight:700; color:#8a2be2; min-height:22px;"></p>
+    </div>
+
+    <!-- EXTENDED 4-OPTION AWESOME QUIZ -->
+    <div class="box">
+        <span class="hidden-heart" id="h5" onclick="claimSecretHeart(this)">❤️</span>
+        <h2>👑 The Ultimate Niki Chronicles</h2>
+        <p style="font-size: 16px; font-weight: 600; color:#55284c;" id="quizPromptField">Loading Question...</p>
+        <div class="quiz-wrapper" id="quizOptionsGrid"></div>
+        <p id="quizFeedbackBox" style="margin-top:18px; font-weight:600; color:#ff369b; min-height:22px;"></p>
+    </div>
+
+    <!-- ROYAL WAX SEAL SECRET LETTER -->
+    <div class="box">
+        <h2>💌 The Imperial Sealed Envelope</h2>
+        <div class="envelope-wrapper" onclick="crackWaxSealEnvelope(this)">
+            <div class="wax-seal">💜</div>
+        </div>
+        <div class="letter-content-modal" id="secretLetterBody"></div>
+    </div>
+
+    <!-- EXTENDED NOTEBOOK DIARY SLIDER -->
+    <div class="box">
+        <h2>📖 Extended Pages: Niki's Chronicle</h2>
+        <div class="diary-viewport">
+            <div class="diary-container">
+                <div class="diary-sheet active" id="ds1"><p class="diary-quote">"You bring an absolute wave of beautiful energy and genuine happiness everywhere you step. 🌸"</p></div>
+                <div class="diary-sheet" id="ds2"><p class="diary-quote">"Your beautiful smile holds a natural superpower capable of healing anything instantly. 💎"</p></div>
+                <div class="diary-sheet" id="ds3"><p class="diary-quote">"May this new milestone bring you endless cosmic laughter and the massive success you deserve! 🚀"</p></div>
+                <div class="diary-sheet" id="ds4"><p class="diary-quote">"Your kindness is rare, your style is unmatched, and your presence is an absolute gift to this world! 🔥"</p></div>
+                <div class="diary-sheet" id="ds5"><p class="diary-quote">"Never forget that you are capable of achieving every single dream you hold in your heart. Stay unstoppable! 👑"</p></div>
+            </div>
+        </div>
+        <button class="premium-btn" style="padding: 10px 30px; font-size: 13px;" onclick="slideDiaryForward()">Flip Page 📑</button>
+    </div>
+
+    <div class="box" style="background: linear-gradient(135deg, #fff5f8, #f5eaff); border: 2px solid #ff9ec4;">
+        <h1 style="font-family: 'Dancing Script', cursive; font-size: 55px; color: #a12497;">Forever Unmatched! 👑</h1>
+        <p style="font-size: 15px; margin-top: 15px; line-height: 1.8;">All interactive modules completed successfully. May your year ahead be as flawlessly premium, energetic, and infinitely amazing as you are! 🪐💜🌸✨</p>
+    </div>
+</div>
+
+<script>
+let soundObj = document.getElementById("calmAudio");
+function toggleAudioStream() {
+    if (soundObj.paused) {
+        soundObj.play().catch(() => {});
+        document.getElementById("music-control").innerHTML = "⏸️";
+    } else {
+        soundObj.pause();
+        document.getElementById("music-control").innerHTML = "🎵";
+    }
+}
+
+// Background Vectors
+for(let i=0; i<30; i++){
+    let b = document.createElement("div");
+    b.className = "floating-blossom";
+    b.innerHTML = ["🌸", "✨", "🪐", "🎈"][Math.floor(Math.random() * 4)];
+    b.style.left = Math.random()*100 + "%";
+    b.style.fontSize = (14 + Math.random()*14) + "px";
+    b.style.animationDuration = (8 + Math.random()*6) + "s";
+    b.style.animationDelay = Math.random()*5 + "s";
+    document.body.appendChild(b);
+}
+
+let sequenceData = [
+    "Initializing premium configuration matrix...",
+    "Calibrating system for Niki's spectacular day...",
+    "Ready! Tap below to open your virtual kingdom! 👑"
+];
+let stringTrack = 0;
+function runTypingSystem() {
+    if(stringTrack < sequenceData.length) {
+        let textContainer = document.getElementById("story");
+        textContainer.style.opacity = 0;
+        setTimeout(() => {
+            textContainer.innerHTML = sequenceData[stringTrack];
+            textContainer.style.opacity = 1;
+            stringTrack++;
+        }, 300);
+        setTimeout(runTypingSystem, 2400);
+    }
+}
+runTypingSystem();
+
+function triggerOpenProcess(){
+    soundObj.play().catch(() => {});
+    document.getElementById("music-control").innerHTML = "⏸️";
+    document.getElementById("intro").style.opacity = "0";
+    setTimeout(() => {
+        document.getElementById("intro").style.display = "none";
+        document.getElementById("doorScene").style.display = "flex";
+        setTimeout(() => document.getElementById("doorScene").style.opacity = "1", 50);
+    }, 600);
+}
+
+function launchDynamicWorkspace(){
+    document.getElementById("msg").innerHTML = "🔮 Materializing Galaxy Core... 🔮";
+    document.getElementById("doorScene").style.opacity = "0";
+    
+    setTimeout(() => {
+        document.getElementById("doorScene").style.display = "none";
+        document.getElementById("gameScene").style.display = "flex";
+        setTimeout(() => {
+            document.getElementById("gameScene").style.opacity = "1";
+            document.querySelectorAll('.box').forEach((box, index) => {
+                setTimeout(() => box.classList.add('reveal'), index * 120);
+            });
+            initDomGameEngine();
+            initMemoryMatrix();
+            renderQuizBlock();
+            drawRouletteWheel();
+        }, 50);
+        executeMegaConfettiBlast();
+    }, 900);
+}
+
+// --- NEW 100% FAULT-PROOF DOM GAME ENGINE ---
+let domScore = 0;
+let domGameActive = true;
+const domField = document.getElementById("domGameField");
+const domBasket = document.getElementById("domBasket");
+
+function initDomGameEngine() {
+    // Touch & Mouse Smooth Drag Event Binding directly on Parent Area
+    function syncBasketPos(clientX) {
+        if(!domGameActive) return;
+        let rect = domField.getBoundingClientRect();
+        let targetX = clientX - rect.left - (domBasket.clientWidth / 2);
+        if(targetX < 0) targetX = 0;
+        if(targetX > rect.width - domBasket.clientWidth) targetX = rect.width - domBasket.clientWidth;
+        domBasket.style.left = targetX + "px";
+    }
+    
+    domField.addEventListener("touchmove", (e) => {
+        syncBasketPos(e.touches[0].clientX);
+        e.preventDefault();
+    }, { passive: false });
+    
+    domField.addEventListener("mousemove", (e) => {
+        if(e.buttons === 1) syncBasketPos(e.clientX);
+    });
+
+    // Spawn falling nodes dynamically
+    setInterval(() => {
+        if(!domGameActive) return;
+        let gem = document.createElement("div");
+        gem.className = "falling-gem-dom";
+        gem.innerHTML = ["👑", "💎", "🌸", "❤️"][Math.floor(Math.random() * 4)];
+        let randomX = Math.random() * (domField.clientWidth - 40);
+        gem.style.left = randomX + "px";
+        domField.appendChild(gem);
+
+        let posY = -40;
+        function dropLoop() {
+            if(!domGameActive) { gem.remove(); return; }
+            posY += 3;
+            gem.style.transform = `translateY(${posY}px)`;
+
+            let bRect = domBasket.getBoundingClientRect();
+            let gRect = gem.getBoundingClientRect();
+
+            // Broad Catch Box Check
+            if(gRect.bottom >= bRect.top && gRect.top <= bRect.bottom && gRect.right >= bRect.left && gRect.left <= bRect.right) {
+                domScore++;
+                document.getElementById("domScoreTrack").innerHTML = "Score: " + domScore + " / 10";
+                gem.remove();
+                if(domScore >= 10) {
+                    domGameActive = false;
+                    document.getElementById("domScoreTrack").innerHTML = "🎉 Challenge Cleared! Flawless Engine! 🏆🌸";
+                    executeMegaConfettiBlast();
+                }
+                return;
+            }
+
+            if(posY < domField.clientHeight + 40) {
+                requestAnimationFrame(dropLoop);
+            } else {
+                gem.remove();
+            }
+        }
+        requestAnimationFrame(dropLoop);
+    }, 1200);
+}
+
+function moveDomBasketManual(offset) {
+    let currentLeft = domBasket.offsetLeft;
+    let targetX = currentLeft + offset;
+    if(targetX < 0) targetX = 0;
+    if(targetX > domField.clientWidth - domBasket.clientWidth) targetX = domField.clientWidth - domBasket.clientWidth;
+    domBasket.style.left = targetX + "px";
+}
+
+// --- NEW MEMORY MATRIX MINI PUZZLE ---
+const memoryItems = ["👑", "👑", "🌸", "🌸", "💎", "💎", "🪐", "🪐", "🎈", "🎈", "🔮", "🔮", "🧸", "🧸", "🍿", "🍿"];
+let selectedCards = [];
+function initMemoryMatrix() {
+    let grid = document.getElementById("memoryBlockGrid");
+    // Sort array randomly
+    memoryItems.sort(() => Math.random() - 0.5);
+    grid.innerHTML = "";
+    
+    memoryItems.forEach((val, i) => {
+        let card = document.createElement("div");
+        card.className = "memory-card";
+        card.dataset.value = val;
+        card.dataset.index = i;
+        card.innerHTML = "❓";
+        card.onclick = () => flipMemoryCard(card);
+        grid.appendChild(card);
+    });
+}
+
+function flipMemoryCard(card) {
+    if(selectedCards.length >= 2 || card.classList.contains("flipped") || card.innerHTML !== "❓") return;
+    
+    card.classList.add("flipped");
+    card.innerHTML = card.dataset.value;
+    selectedCards.push(card);
+    
+    if(selectedCards.length === 2) {
+        setTimeout(() => {
+            if(selectedCards[0].dataset.value === selectedCards[1].dataset.value) {
+                executeMegaConfettiBlast();
+            } else {
+                selectedCards[0].classList.remove("flipped");
+                selectedCards[0].innerHTML = "❓";
+                selectedCards[1].classList.remove("flipped");
+                selectedCards[1].innerHTML = "❓";
+            }
+            selectedCards = [];
+        }, 700);
+    }
+}
+
+// --- EXTINGUISH CAKE ---
+function extinguishCandlesReal() {
+    let flames = document.querySelectorAll('.flame');
+    if(flames.length > 0 && flames[0].style.display !== 'none') {
+        flames.forEach(f => f.style.display = 'none');
+        document.getElementById("candleFeedback").innerHTML = "🎉 Wishes are cast smoothly into the cosmic grid! 🪐✨";
+        executeMegaConfettiBlast();
+    }
+}
+
+// --- WHEEL ENGINE ---
+const wheelOptions = ["Drama Queen 💅", "Absolute Cutest 🌸", "Fashion Icon 💎", "Mindblower ⚡", "Pure Heart 💜", "Unmatched Chef 🍳"];
+function drawRouletteWheel() {
+    const canvas = document.getElementById("rouletteCanvas");
+    const ctx = canvas.getContext("2d");
+    const arc = Math.PI / (wheelOptions.length / 2);
+    const colors = ["#ffccd5", "#e8dbff", "#cceeff", "#ffe3f1", "#d0f4de", "#fff0b3"];
+    
+    for(let i=0; i<wheelOptions.length; i++) {
+        ctx.fillStyle = colors[i];
+        ctx.beginPath(); ctx.moveTo(140, 140);
+        ctx.arc(140, 140, 130, i*arc, (i+1)*arc);
+        ctx.lineTo(140, 140); ctx.fill();
+        
+        ctx.save(); ctx.fillStyle = "#4a123a"; ctx.font = "bold 12px Outfit";
+        ctx.translate(140, 140); ctx.rotate(i*arc + arc/2);
+        ctx.fillText(wheelOptions[i], 45, 5); ctx.restore();
+    }
+}
+let canWheelSpin = true;
+function spinRouletteWheelNow() {
+    if(!canWheelSpin) return;
+    canWheelSpin = false;
+    const wheel = document.getElementById("rouletteCanvas");
+    const randomDegrees = Math.floor(3000 + Math.random() * 4000);
+    wheel.style.transform = `rotate(${randomDegrees}deg)`;
+    
+    setTimeout(() => {
+        canWheelSpin = true;
+        const normalized = (randomDegrees % 360);
+        const index = Math.floor(((360 - normalized + 90) % 360) / (360 / wheelOptions.length));
+        document.getElementById("rouletteFeedback").innerHTML = `🎯 Verified Designation: "${wheelOptions[index]}"!`;
+        executeMegaConfettiBlast();
+    }, 5000);
+}
+
+// --- 4 QUESTION MATRIX ---
+let stepTracker = 1;
+function renderQuizBlock() {
+    let questionText = ""; let optionSet = [];
+    if(stepTracker === 1) {
+        questionText = "Q1: Niki ka sabse bada aur elite superpower kya hai? ⚡";
+        optionSet = ["A) She is completely Awesome naturally ✨", "B) Her beautiful eyes can fix any mood 🌸", "C) Highly Gorgeous & Unmatched Style 💎", "D) All options are 100% facts 😍"];
+    } else if(stepTracker === 2) {
+        questionText = "Q2: Niki ko haste hue dekh kar logo ka standard reaction kya hota hai? 🥰";
+        optionSet = ["A) Pure din ki exhaustion instantly zero! 🌸", "B) Rapid explosion of good vibes 🌟", "C) Complete automatic therapeutic cure! ⚡", "D) All four options occur simultaneously! 👑"];
+    } else if(stepTracker === 3) {
+        questionText = "Q3: Agar Niki ka aura test kiya jaye toh machine kya batayegi? 🔮";
+        optionSet = ["A) 100% Sparkle Efficiency ✨", "B) Beyond Infinite Royalty Scale 🪐", "C) Deadly levels of absolute cuteness 🧸", "D) Machine screens will explode out of pure awe!💥"];
+    } else {
+        questionText = "Q4: Birthday par Niki ke liye kya rule lagna chahiye? 📜";
+        optionSet = ["A) Lifetime supply of unlimited shopping vouchers 🛍️", "B) Carbon footprint tax fully free 🌍", "C) No stressful thoughts allowed forever ❌", "D) Infinite happiness index activated! ♾️💜"];
+    }
+    
+    document.getElementById("quizPromptField").innerHTML = questionText;
+    let grid = document.getElementById("quizOptionsGrid"); grid.innerHTML = "";
+    
+    optionSet.forEach((text) => {
+        let btn = document.createElement("button"); btn.className = "quiz-card-btn";
+        btn.innerHTML = `<span>${text}</span> <span>➔</span>`;
+        btn.onclick = () => processQuizResponse();
+        grid.appendChild(btn);
+    });
+}
+
+function processQuizResponse() {
+    let box = document.getElementById("quizFeedbackBox"); executeMegaConfettiBlast();
+    if(stepTracker === 1) {
+        box.innerHTML = "😂 Haha Dekha? Sub options ka ek hi matlab hai—Niki is Always Awesome! Loading Q2..."; stepTracker = 2;
+        setTimeout(() => { box.innerHTML = ""; renderQuizBlock(); }, 2200);
+    } else if(stepTracker === 2) {
+        box.innerHTML = "🌟 Direct Hit! Aapki smile mein sach mein automatic healing engine hai! Loading Q3..."; stepTracker = 3;
+        setTimeout(() => { box.innerHTML = ""; renderQuizBlock(); }, 2200);
+    } else if(stepTracker === 3) {
+        box.innerHTML = "🔮 Accurate! Supercomputers are melting trying to read your premium level energy! Loading Q4..."; stepTracker = 4;
+        setTimeout(() => { box.innerHTML = ""; renderQuizBlock(); }, 2200);
+    } else {
+        box.innerHTML = "🎉 Absolute Sahi! Infinite Happiness permanently assigned! 🏆💜";
+    }
+}
+
+// --- ENVELOPE MECHANICS ---
+function crackWaxSealEnvelope(wrapper) {
+    let letter = document.getElementById("secretLetterBody");
+    wrapper.style.transform = "scale(0.9) rotateY(180deg)";
+    setTimeout(() => {
+        wrapper.style.display = "none"; letter.style.display = "block";
+        let contentStr = "Dearest Niki, 🌸\n\nOn this grand milestone day, I wanted to tell you that people like you make this dynamic planet a whole lot brighter and genuinely beautiful. Your laughter has an absolute chain reaction of joy, and your heart is pure gold. May this year crack open endless magical horizons, monumental successes, and limitless smiles for you! Stay Royal, Stay Queen, Stay Blessed! 🪐👑💎💜";
+        let index = 0;
+        function type() {
+            if(index < contentStr.length) {
+                letter.innerHTML += contentStr.charAt(index) === "\n" ? "<br>" : contentStr.charAt(index);
+                index++; setTimeout(type, 25);
+            }
+        }
+        type(); executeMegaConfettiBlast();
+    }, 400);
+}
+
+// --- DIARY FLIP ---
+let sheetIndex = 1;
+function slideDiaryForward() {
+    document.getElementById(`ds${sheetIndex}`).classList.remove("active");
+    sheetIndex = sheetIndex >= 5 ? 1 : sheetIndex + 1;
+    setTimeout(() => { document.getElementById(`ds${sheetIndex}`).classList.add("active"); }, 150);
+}
+
+// --- RADAR RADIAL CLICKS ---
+let globalHeartsClaimed = 0;
+function claimSecretHeart(element) {
+    if(element.style.transform === "scale(0)") return;
+    element.style.transform = "scale(0)"; globalHeartsClaimed++;
+    executeMegaConfettiBlast();
+}
+
+// --- CONFETTI GEN ---
+function executeMegaConfettiBlast() {
+    let colors = ['#ff369b', '#ffb703', '#fb5607', '#ff006e', '#8338ec', '#3a86ff', '#00f5d4'];
+    for(let i=0; i<60; i++){
+        let p = document.createElement("div"); p.className = "premium-confetti";
+        p.style.background = colors[Math.floor(Math.random() * colors.length)];
+        p.style.left = Math.random() * 100 + "%";
+        p.style.width = (8 + Math.random() * 8) + "px"; p.style.height = (15 + Math.random() * 15) + "px";
+        p.style.animationDuration = (1.5 + Math.random() * 2) + "s";
+        document.body.appendChild(p);
+        setTimeout(() => p.remove(), 3000);
+    }
+}
+</script>
+</body>
+</html>
